@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>💌 Hey Babe…</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  text-align:center;
+  background:linear-gradient(-45deg,#ffd6e8,#ffc2d1,#ffe5ec,#ffb3c6);
+  background-size:400% 400%;
+  animation:gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.love-heading{
+  margin-top:40px;
+  font-size:38px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#ff1493,#ff69b4,#ff1493);
+  background-size:200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 3s linear infinite, glow 1.5s infinite alternate;
+}
+
+@keyframes shine{
+  0%{background-position:0%;}
+  100%{background-position:200%;}
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #fff,0 0 20px #ff69b4;}
+  to{text-shadow:0 0 30px #fff,0 0 50px #ff1493;}
+}/* Envelope */
+.envelope{
+  margin:100px auto;
+  width:260px;
+  height:160px;
+  background:#ff99cc;
+  position:relative;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 20px 35px rgba(0,0,0,0.25);
+}
+
+.envelope:before{
+  content:'';
+  position:absolute;
+  top:-80px;
+  left:0;
+  width:0;
+  height:0;
+  border-left:130px solid transparent;
+  border-right:130px solid transparent;
+  border-bottom:80px solid #ff66a3;
+  transition:0.8s;
+  transform-origin:top;
+}
+
+.envelope.open:before{
+  transform:rotateX(180deg);
+}
+
+/* Letter */
+.letter{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%) translateY(0);
+  width:80%;
+  max-width:750px;
+  padding:50px;
+  background:#fffdf7;
+  font-family:'Dancing Script', cursive;
+  font-size:26px;
+  line-height:1.9;
+  color:#4b2e2e;
+  text-align:left;
+  border-radius:6px;
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.3),
+    inset 0 0 40px rgba(0,0,0,0.08);
+  opacity:0;
+  transition:all 1.3s ease;
+}
+
+.letter.show{
+  transform:translateX(-50%) translateY(-220px);
+  opacity:1;
+}.forever{
+  margin-top:30px;
+  font-size:30px;
+  color:#ff1493;
+  text-align:center;
+}
+
+/* Falling effects */
+.fall{
+  position:absolute;
+  font-size:26px;
+  animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh);opacity:1;}
+  100%{transform:translateY(110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="love-heading">I LOVE YOU FOREVER AND EVER BABE 💖✨</h1>
+
+<div class="envelope" onclick="openEnvelope(this)"></div>
+
+<div class="letter" id="letter"></div>
+
+<script>
+
+/* Blinking Surprise Title */
+let surpriseTitles = [
+  "💌 Hey Babe…",
+  "👀 Open Me…",
+  "💖 Something Special Inside…",
+  "✨ Just Click Already 😌"
+];
+
+let i = 0;
+let titleInterval = setInterval(()=>{
+  document.title = surpriseTitles[i % surpriseTitles.length];
+  i++;
+}, 2000);
+function openEnvelope(env){
+
+  clearInterval(titleInterval);
+  document.title = "💖 I Love You Forever and Ever Babe 💖";
+
+  env.classList.add("open");
+
+  const letter=document.getElementById("letter");
+
+  letter.innerHTML = `
+Happy Valentine’s Day, MY BABEEEE ❤️🌹<br><br>
+
+First of all…  
+How dare you be this perfect?? 🥺  
+
+Do you even understand what you’ve done to me??  
+You walked into my life and now I’m permanently attached.  
+Like emotionally glued. Superglue level. No escape. 💞🤭  
+
+Before you, I used to think I was just dramatic for no reason.  
+But now I realize… I was just waiting for YOU to handle me.  
+And somehow you do it so easily.  
+
+Thank you for loving me when I’m stubborn.  
+Thank you for tolerating my childishness and immaturity.  
+Thank you for dealing with my clinginess, my overthinking, my random mood swings,  
+and my “babe pay attention to me right now” moments 😌  
+
+Because honestly?  
+No one else could ever handle me like you do.  
+No one else would even try the way you do.  
+And that makes you so special to me. ❤️
+
+I love being dramatic with you.  
+I love pretending to fight just to get extra attention.  
+I love annoying you.  
+I love being your baby.  
+I love being YOURS. 🥺💖  
+
+You are my comfort person.  
+My safe place.  
+My favorite notification.  
+My “I need you right now” person.  
+
+And just so you know…  
+My clinginess is not going anywhere.  
+In fact… it might double next year. 🤭💕
+
+<div class="forever">
+I love you forever and ever and ever, babeeee ❤️✨
+</div>
+
+<p style="text-align:center; margin-top:20px;">
+You’re stuck with me for life now 😌💞
+</p>
+`;
+setTimeout(()=>{
+    letter.classList.add("show");
+    fallingItems();
+  },800);
+}
+
+function fallingItems(){
+  const items=["🌹","🌸","💖","🧸","🍫","✨"];
+  setInterval(()=>{
+    const el=document.createElement("div");
+    el.className="fall";
+    el.innerHTML=items[Math.floor(Math.random()*items.length)];
+    el.style.left=Math.random()*100+"vw";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+  },400);
+}
+
+</script>
+
+</body>
+</html>
